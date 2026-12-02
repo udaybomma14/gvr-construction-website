@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GVR Construction &amp; Developers | Plots &amp; Agri. Lands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#faf4ef;--bg2:#f2e7dc;--ink:#2b1a1c;--mute:#6b5650;--card:#fffcf9;--line:#e4d2b4;--gold:#a67a22;--g2:#e6c36a;--mar:#5c1420;--mar2:#3a0b13;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#190d0f;--bg2:#211114;--ink:#f6ead2;--mute:#c4b296;--card:#2a1518;--line:#4a2a28;--gold:#e0b659;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#190d0f;--bg2:#211114;--ink:#f6ead2;--mute:#c4b296;--card:#2a1518;--line:#4a2a28;--gold:#e0b659;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));background:var(--bg)}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--mar2);z-index:60}
+a:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+#pb{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,#c9973a,#f4d98a);z-index:70}
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(circle,#6e1a2a,#2a0a10 72%);color:#f6ead2;overflow:hidden;animation:lift 1s 4.4s forwards}
+#splash.out{animation:lift .6s forwards}
+.rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(230,195,106,.13) 0 5deg,transparent 5deg 12deg);-webkit-mask:radial-gradient(circle,#000,transparent 45%);mask:radial-gradient(circle,#000,transparent 45%);animation:spin 50s linear infinite}
+.gw{position:relative;width:min(62vw,230px);aspect-ratio:1;animation:zoom 1.4s .2s both cubic-bezier(.2,.9,.3,1.2)}
+.gw svg{width:100%;height:100%;display:block;border-radius:50%;animation:glow 3s ease-in-out infinite}
+.gw::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(230,195,106,.45);animation:breathe 3s ease-in-out infinite}
+.om{font:600 clamp(26px,6.5vw,38px) var(--serif);margin-top:26px;color:var(--g2);animation:up 1.2s 1s both}
+.sl{display:flex;align-items:center;gap:12px;margin-top:14px;animation:up 1.2s 1.8s both;font:500 clamp(18px,4.6vw,24px) var(--serif);letter-spacing:.04em;text-align:left;line-height:1.15}
+.sl svg{width:54px;height:54px;flex:none}
+.sl small{display:block;font:300 12px var(--sans);letter-spacing:.12em;color:var(--g2)}
+#skip{margin-top:24px;background:none;border:1px solid rgba(230,195,106,.55);color:var(--g2);padding:8px 24px;border-radius:30px;letter-spacing:.12em;font:400 13px var(--sans);cursor:pointer;animation:up 1s 2.4s both}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 5vw 10px;background:rgba(42,10,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(230,195,106,.25);animation:down .9s var(--d,4s) both}
+.brand{display:flex;align-items:center;gap:10px;color:#f6ead2;text-decoration:none;font:700 24px/1 var(--serif);letter-spacing:.08em}
+.brand small{display:block;font:300 11px var(--sans);letter-spacing:.1em;color:var(--g2);margin-top:3px}
+.lg{width:42px;height:42px}
+nav{display:flex;gap:28px}
+nav a{color:#e9dcc0;text-decoration:none;font-size:15px;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--g2);transition:width .3s}
+nav a:hover::after{width:100%}
+.call{padding:8px 18px;border:1px solid var(--g2);border-radius:30px;color:var(--g2);text-decoration:none;font-size:14px;transition:.3s}
+.call:hover{background:var(--g2);color:var(--mar2)}
+@media(max-width:720px){nav{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 6vw 90px;color:#f6ead2;overflow:hidden;background:radial-gradient(circle at 50% 18%,#7a1c2c,transparent 60%),linear-gradient(160deg,var(--mar2),var(--mar) 55%,#260810)}
+.hero::before{content:"";position:absolute;inset:-64px;background-image:linear-gradient(rgba(230,195,106,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(230,195,106,.07) 1px,transparent 1px);background-size:64px 64px;animation:drift 16s linear infinite}
+.hero>div{position:relative;max-width:820px}
+.a{animation:up 1s calc(var(--d,4s) + var(--i,0)*.18s) both}
+.hl{position:relative;width:128px;height:128px;margin:0 auto 26px;filter:drop-shadow(0 10px 30px rgba(230,195,106,.35))}
+.hl svg{width:100%;height:100%;animation:float 5s ease-in-out infinite}
+.hl::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(230,195,106,.6);animation:spin 26s linear infinite}
+h1{font:600 clamp(40px,8.4vw,78px)/1.04 var(--serif);margin-bottom:20px}
+h1 em{font-style:italic;display:block;background:linear-gradient(90deg,#f4d98a,#fff3c4,#c9973a,#f4d98a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.lead{max-width:600px;margin:0 auto 32px;color:#e6d8bd;font-size:18px;font-weight:300}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:40px;font:500 16px var(--sans);text-decoration:none;transition:.35s}
+.b1{background:linear-gradient(135deg,#f4d98a,#c9973a);color:#3a0b13;box-shadow:0 8px 24px rgba(201,151,58,.35)}
+.b1:hover{transform:translateY(-3px) scale(1.03)}
+.b2{border:1px solid var(--g2);color:var(--g2)}
+.b2:hover{background:rgba(230,195,106,.14);transform:translateY(-3px)}
+.ic{width:22px;height:22px;flex:none}
+.sk{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sk i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(#f4d98a,transparent 70%);animation:rise linear infinite}
+.mq{background:linear-gradient(90deg,#8f6a1e,#e6c36a,#8f6a1e);color:#3a0b13;overflow:hidden;white-space:nowrap;padding:10px 0;font:italic 600 22px var(--serif)}
+.mq div{display:inline-block;animation:mq 30s linear infinite}
+/* sections */
+section{padding:92px 6vw}
+.in{max-width:1100px;margin:0 auto}
+h2{font:600 clamp(34px,5.2vw,52px)/1.1 var(--serif);margin-bottom:14px}
+.rule{width:70px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0 26px}
+.sub{color:var(--mute);max-width:560px}
+.ab{display:grid;gap:48px;align-items:center}
+@media(min-width:800px){.ab{grid-template-columns:.85fr 1.15fr}}
+.own{max-width:330px;width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:999px 999px 16px 16px;background:linear-gradient(160deg,var(--mar),var(--mar2));display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#f6ead2;text-align:center;border:1px solid var(--gold);box-shadow:0 0 0 10px var(--bg),0 0 0 11px var(--line),0 30px 60px rgba(60,10,20,.25)}
+.own b{font:600 84px/1 var(--serif);background:linear-gradient(135deg,#f4d98a,#b8892e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.own span{font:600 28px var(--serif)}
+.own small{color:var(--g2);font-size:14px;letter-spacing:.06em}
+.ab p+p{margin-top:14px}
+.ab p{color:var(--mute);font-size:17px}
+.alt{background:var(--bg2)}
+.gr{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:36px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.cd::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--gold),var(--g2));transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.cd:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(92,20,32,.16)}
+.cd:hover::before{transform:none}
+.cd svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.cd h3{font:600 27px var(--serif);margin-bottom:6px}
+.cd p{color:var(--mute);font-size:16px}
+.why{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:34px}
+.why div{padding-left:22px;border-left:2px solid var(--gold)}
+.why h4{font:600 25px var(--serif)}
+.why p{color:var(--mute);font-size:16px}
+.ct{background:linear-gradient(160deg,var(--mar2),var(--mar));color:#f6ead2;position:relative;overflow:hidden}
+.ct .in{position:relative}
+.ct .sub{color:#e0d0b2}
+.cg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:34px 0}
+.ci{display:flex;gap:16px;align-items:flex-start;padding:22px;border:1px solid rgba(230,195,106,.3);border-radius:16px;background:rgba(255,255,255,.04);transition:.35s}
+.ci:hover{background:rgba(230,195,106,.1);transform:translateY(-4px)}
+.ci svg{flex:none;width:28px;height:28px;stroke:var(--g2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ci small{display:block;font-size:14px;color:var(--g2)}
+.ci a{color:inherit}
+footer{background:#220810;color:#bfae92;text-align:center;padding:34px 6vw 100px;font-size:14px}
+footer svg{width:52px;height:52px;margin-bottom:8px}
+.fw{position:fixed;right:max(18px,3vw);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;text-decoration:none;animation:pop .8s var(--d,4.4s) both cubic-bezier(.34,1.56,.64,1)}
+.fw i{width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;position:relative;z-index:0;box-shadow:0 10px 28px rgba(37,211,102,.5)}
+.fw i::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:ping 2s ease-out infinite;z-index:-1}
+.fw svg{width:36px;height:36px}
+.fw span{background:#fff;color:#1b3b2a;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.2);animation:tip 9s 6s both}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.js .rv.in2{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes drift{to{transform:translate(64px,64px)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:.9}to{transform:translateY(-105vh);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes ping{to{transform:scale(1.8);opacity:0}}
+@keyframes tip{0%,100%{opacity:0;transform:translateX(12px)}6%,90%{opacity:1;transform:none}}
+@keyframes lift{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+@keyframes glow{50%{box-shadow:0 0 70px 18px rgba(230,195,106,.55)}}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.4}}
+@keyframes zoom{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d98a"/><stop offset=".5" stop-color="#c9973a"/><stop offset="1" stop-color="#8f6a1e"/></linearGradient></defs>
+<symbol id="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#4a0f19" stroke="url(#g)" stroke-width="3"/><circle cx="50" cy="50" r="41" fill="none" stroke="url(#g)" stroke-width=".8"/><path d="M50 15l5 6-5 6-5-6z" fill="url(#g)"/><path d="M26 21h14M60 21h14" stroke="url(#g)" stroke-width="1"/><text x="50" y="60" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="31" font-weight="700" fill="url(#g)">GVR</text><path d="M24 68h52" stroke="url(#g)" stroke-width="1"/><text x="50" y="79" text-anchor="middle" font-family="Jost,Arial,sans-serif" font-size="6.2" letter-spacing="1.6" fill="#f4d98a">DEVELOPERS</text><path d="M43 86h14" stroke="url(#g)" stroke-width="1.2"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M16.5 14.4c-.3-.15-1.7-.85-2-.95s-.45-.15-.65.15-.75.95-.9 1.15-.35.2-.65.05a7.3 7.3 0 0 1-3.6-3.15c-.25-.4.25-.4.7-1.3.1-.2.05-.35 0-.5s-.65-1.55-.9-2.15c-.25-.6-.5-.5-.65-.5h-.55c-.2 0-.5.05-.75.35S6.1 8.4 6.1 9.85s1.05 2.85 1.2 3.05 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.55.75.6-.1 1.7-.7 1.95-1.4s.25-1.25.15-1.4-.25-.2-.55-.35z"/></symbol></svg>
+<div id="pb"></div>
+
+<div id="splash"><div class="rays"></div><div class="sk"></div>
+<div class="gw"><svg viewBox="0 0 200 200" role="img" aria-label="Lord Ganesha"><defs><radialGradient id="gb" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#8a2236"/><stop offset="1" stop-color="#3a0b13"/></radialGradient><radialGradient id="gh" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fbe6a0"/><stop offset=".6" stop-color="#d9ac47"/><stop offset="1" stop-color="#a8761f"/></radialGradient><linearGradient id="gk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d98a"/><stop offset=".5" stop-color="#c9973a"/><stop offset="1" stop-color="#8f6a1e"/></linearGradient><clipPath id="gc"><circle cx="100" cy="100" r="90"/></clipPath><g id="ear"><path d="M126 74C168 52 198 88 188 128C180 160 150 176 126 160Z" fill="#b5822a" stroke="#4a0f19" stroke-width="1.4"/><path d="M130 86C160 72 178 98 172 124C166 146 148 154 134 146Z" fill="#e8c56a" stroke="#4a0f19" stroke-width=".8"/></g><g id="eye"><path d="M106 118Q118 108 130 117Q118 126 106 118Z" fill="#fff7e0" stroke="#4a0f19" stroke-width="1"/><circle cx="118" cy="117.5" r="3.4" fill="#3a0b13"/><circle cx="119" cy="116.3" r="1" fill="#fff"/><path d="M104 108Q118 98 134 108" fill="none" stroke="#4a0f19" stroke-width="2.4" stroke-linecap="round"/></g></defs><circle cx="100" cy="100" r="97" fill="url(#gk)"/><circle cx="100" cy="100" r="93" fill="url(#gb)"/><g clip-path="url(#gc)"><g transform="translate(20,6) scale(.8)"><circle cx="100" cy="95" r="80" fill="rgba(244,217,138,.14)" stroke="#e6c36a" stroke-width="1.5"/><circle cx="100" cy="95" r="88" fill="none" stroke="#e6c36a" stroke-width="1" stroke-dasharray="2 6"/><path d="M16 240C22 198 62 178 100 178C138 178 178 198 184 240Z" fill="#7a1c2c" stroke="#4a0f19" stroke-width="1.4"/><path d="M52 178Q100 216 148 178" fill="none" stroke="#f4d98a" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 9"/><use href="#ear"/><use href="#ear" transform="translate(200,0) scale(-1,1)"/><path d="M100 50C134 50 144 82 140 112C136 140 120 156 100 156C80 156 64 140 60 112C56 82 66 50 100 50Z" fill="url(#gh)" stroke="#4a0f19" stroke-width="1.4"/><path d="M68 70C70 46 86 34 100 10C114 34 130 46 132 70C118 62 82 62 68 70Z" fill="url(#gk)" stroke="#4a0f19" stroke-width="1.4"/><path d="M66 66C84 60 116 60 134 66L136 78C118 72 82 72 64 78Z" fill="#c9973a" stroke="#4a0f19" stroke-width="1.2"/><circle cx="100" cy="38" r="5" fill="#c8283c" stroke="#fff3c4" stroke-width=".8"/><circle cx="84" cy="54" r="2.6" fill="#fff3c4"/><circle cx="116" cy="54" r="2.6" fill="#fff3c4"/><path d="M84 82Q100 88 116 82M86 89Q100 95 114 89" fill="none" stroke="#fff3c4" stroke-width="2.2" stroke-linecap="round"/><circle cx="100" cy="100" r="3" fill="#d62c3f"/><path d="M118 140C134 146 148 162 148 184C136 174 126 166 114 156Z" fill="#fff7e0" stroke="#4a0f19" stroke-width="1.2"/><path d="M82 144C74 150 68 158 68 166C76 162 82 158 88 154Z" fill="#fff7e0" stroke="#4a0f19" stroke-width="1.2"/><path d="M100 116C101 150 96 176 80 191" fill="none" stroke="#4a0f19" stroke-width="22.4" stroke-linecap="round"/><path d="M80 191C66 203 46 198 46 183C46 173 60 171 64 179" fill="none" stroke="#4a0f19" stroke-width="16.4" stroke-linecap="round"/><path d="M100 116C101 150 96 176 80 191" fill="none" stroke="#deb355" stroke-width="20" stroke-linecap="round"/><path d="M80 191C66 203 46 198 46 183C46 173 60 171 64 179" fill="none" stroke="#deb355" stroke-width="14" stroke-linecap="round"/><path d="M100 116C101 150 96 176 80 191" fill="none" stroke="#7a4a10" stroke-opacity=".4" stroke-width="20" stroke-dasharray="1.2 6.5"/><use href="#eye"/><use href="#eye" transform="translate(200,0) scale(-1,1)"/></g></g></svg></div>
+<p class="om">ॐ श्री गणेशाय नमः</p>
+<div class="sl"><svg><use href="#logo"/></svg><div>GVR Construction &amp; Developers<small>Plots · Agri. Lands · Sales &amp; Purchase</small></div></div>
+<button id="skip" type="button">Enter</button></div>
+
+<header class="nav"><a class="brand" href="#top"><svg class="lg"><use href="#logo"/></svg><span>GVR<small>Construction &amp; Developers</small></span></a>
+<nav><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why GVR</a><a href="#contact">Contact</a></nav>
+<a class="call" href="tel:+917794985688">Call now</a></header>
+
+<main id="top">
+<section class="hero"><div class="sk"></div>
+<div><div class="hl a"><svg><use href="#logo"/></svg></div>
+<h1 class="a" style="--i:1">Land you can trust.<em>A future you can build.</em></h1>
+<p class="lead a" style="--i:2">GVR Construction &amp; Developers helps families and investors buy and sell plots and agricultural lands in Pedda Amberpet, with honest advice from the owner himself.</p>
+<div class="btns a" style="--i:3"><a class="btn b1 wa" href="https://wa.me/917794985688" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg>Chat on WhatsApp</a><a class="btn b2" href="#services">Explore our services</a></div></div></section>
+
+<div class="mq" aria-hidden="true"><div id="mq">Plots ✦ Agri. Lands ✦ Construction ✦ Sales &amp; Purchase ✦ </div></div>
+
+<section id="about"><div class="in ab">
+<div class="own rv"><b>RV</b><span>Rapolu Venkatesh</span><small>Founder &amp; Owner</small></div>
+<div class="rv"><h2>Meet the owner</h2><div class="rule"></div>
+<p>GVR Construction &amp; Developers is led by Rapolu Venkatesh, who personally guides every buyer and seller. The aim is simple: fair deals, clear communication and land that suits your plans.</p>
+<p>Whether you want a plot to build your dream home, agricultural land for farming or long-term investment, or a trusted team to construct it, you deal directly with the owner from the first call to the final handover.</p></div></div></section>
+
+<section id="services" class="alt"><div class="in"><h2 class="rv">What we do</h2><div class="rule"></div><p class="sub rv">Everything you need to buy, sell and build on land, in one place.</p>
+<div class="gr">
+<div class="cd rv"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h18M12 3v18"/></svg><h3>Plots</h3><p>Residential plots in well-connected areas around Pedda Amberpet, ready for your dream home.</p></div>
+<div class="cd rv"><svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 15c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg><h3>Agri. lands</h3><p>Farm and agricultural lands for cultivation, farmhouses or steady long-term investment.</p></div>
+<div class="cd rv"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8h6v13M11 21V4h8v17M14 8h2M14 12h2M14 16h2M8 12v.01M8 16v.01"/></svg><h3>Construction</h3><p>Dependable building work from foundation to finishing, handled by the GVR team.</p></div>
+<div class="cd rv"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><h3>Sales &amp; purchase</h3><p>Selling or buying property? Get honest guidance and fair dealing at every step.</p></div></div></div></section>
+
+<section id="why"><div class="in"><h2 class="rv">Why choose GVR</h2><div class="rule"></div>
+<div class="why">
+<div class="rv"><h4>Transparent dealings</h4><p>Clear information about every plot and land, with no surprises.</p></div>
+<div class="rv"><h4>Direct owner contact</h4><p>Talk to Rapolu Venkatesh yourself, on call or WhatsApp.</p></div>
+<div class="rv"><h4>Local knowledge</h4><p>Based in Kuntloor, we know Pedda Amberpet and the lands around it.</p></div></div></div></section>
+
+<section id="contact" class="ct"><div class="sk"></div><div class="in"><h2 class="rv">Let’s find your plot</h2><div class="rule"></div><p class="sub rv">Message us on WhatsApp with what you’re looking for and we’ll share the available details.</p>
+<div class="cg">
+<div class="ci rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><div><small>Owner</small>Rapolu Venkatesh</div></div>
+<div class="ci rv"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><small>Phone &amp; WhatsApp</small><a href="tel:+917794985688">+91 77949 85688</a></div></div>
+<div class="ci rv"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><small>Office address</small>Plot No. 10, Ratna Colony, Kuntloor Village, Pedda Amberpet Municipality, R.R. Dist. – 501505, Telangana<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ratna+Colony+Kuntloor+Pedda+Amberpet+501505" target="_blank" rel="noopener">Get directions</a></div></div></div>
+<a class="btn b1 wa" href="https://wa.me/917794985688" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg>Message us on WhatsApp</a></div></section>
+</main>
+
+<footer><svg><use href="#logo"/></svg><p>GVR Construction &amp; Developers · Plots, Agri. Lands Sales &amp; Purchase</p><p>Owner: Rapolu Venkatesh · +91 77949 85688</p><p>© 2026 GVR Construction &amp; Developers. All rights reserved.</p></footer>
+
+<a class="fw wa" href="https://wa.me/917794985688" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span>Chat with us</span><i><svg style="color:#fff"><use href="#wa"/></svg></i></a>
+
+<script>
+(function(){
+var U='https://wa.me/917794985688?text='+encodeURIComponent('Hello GVR Construction & Developers, I’m interested in your plots and agri. lands. Please share the details.');
+document.querySelectorAll('.wa').forEach(function(a){a.href=U});
+var m=document.getElementById('mq');m.innerHTML=m.innerHTML.repeat(6);
+document.querySelectorAll('.sk').forEach(function(c){for(var i=0;i<20;i++){var s=document.createElement('i'),z=3+Math.random()*7;s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(6+Math.random()*8)+'s;animation-delay:-'+Math.random()*10+'s';c.appendChild(s)}});
+document.getElementById('skip').onclick=function(){document.getElementById('splash').classList.add('out');document.documentElement.style.setProperty('--d','.3s')};
+var els=document.querySelectorAll('.rv'),io='IntersectionObserver' in window?new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in2');io.unobserve(x.target)}})},{threshold:.15}):null;
+els.forEach(function(el,i){el.style.transitionDelay=(i%3)*.1+'s';io?io.observe(el):el.classList.add('in2')});
+var pb=document.getElementById('pb');addEventListener('scroll',function(){var h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'},{passive:true});
+})();
+</script>
+</body>
+</html>
